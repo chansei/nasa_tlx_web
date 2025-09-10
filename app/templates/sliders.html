@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>タスク評価（{{ task_label }}）</h2>
+  <p>タスクの経験に最も近いと感じる，各バー上のポイントを選択してください．<br>回答が完了したら，画面下部の「完了」ボタンをタップしてください．</p>
+  <form method="post" action="/{{ sid }}/sliders" class="slider-grid" id="tlx-form">
+    <hr />
+    <label>
+      <div class="label"><b>知的・知覚的要求</b></div>
+      <div class="slider-row">
+        <span class="min">小さい</span>
+        <input type="range" data-name="seishin" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">大きい</span>
+      </div>
+      <div class="desc">{{ descriptions[0] }}</div>
+    </label>
+    <hr />
+    <label>
+      <div class="label"><b>身体的要求</b></div>
+      <div class="slider-row">
+        <span class="min">小さい</span>
+        <input type="range" data-name="shintai" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">大きい</span>
+      </div>
+      <div class="desc">{{ descriptions[1] }}</div>
+    </label>
+    <hr />
+    <label>
+      <div class="label"><b>タイムプレッシャー</b></div>
+      <div class="slider-row">
+        <span class="min">弱い</span>
+        <input type="range" data-name="jikan" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">強い</span>
+      </div>
+      <div class="desc">{{ descriptions[2] }}</div>
+    </label>
+    <hr />
+    <label>
+      <div class="label"><b>作業成績</b></div>
+      <div class="slider-row">
+        <span class="min">良い</span>
+        <input type="range" data-name="tassei" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">悪い</span>
+      </div>
+      <div class="desc">{{ descriptions[3] }}</div>
+    </label>
+    <hr />
+    <label>
+      <div class="label"><b>努力</b></div>
+      <div class="slider-row">
+        <span class="min">少ない</span>
+        <input type="range" data-name="doryoku" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">多い</span>
+      </div>
+      <div class="desc">{{ descriptions[4] }}</div>
+    </label>
+    <hr />
+    <label>
+      <div class="label"><b>フラストレーション</b></div>
+      <div class="slider-row">
+        <span class="min">低い</span>
+        <input type="range" data-name="fuman" min="0" max="100" value="50"
+          class="slider no-thumb"
+          oninput="this.nextElementSibling.nextElementSibling && (this.nextElementSibling.nextElementSibling.value=this.value)">
+        <span class="max">高い</span>
+      </div>
+      <div class="desc">{{ descriptions[5] }}</div>
+    </label>
+    <hr />
+    <button type="submit">完了</button>
+  </form>
+</section>
+
+<script>
+// 共通：イベントから clientX を取得
+function getClientX(e) {
+  if (e.touches && e.touches.length) return e.touches[0].clientX;
+  if (e.changedTouches && e.changedTouches.length) return e.changedTouches[0].clientX;
+  return e.clientX;
+}
+
+// 初回（位置→value，thumb 表示，name 付与）
+function activateThumbFromEvent(e, slider) {
+  const rect = slider.getBoundingClientRect();
+  const clientX = getClientX(e);
+  const x = Math.min(Math.max(clientX - rect.left, 0), rect.width);
+  const pct = x / rect.width;
+
+  const min = parseFloat(slider.min) || 0;
+  const max = parseFloat(slider.max) || 100;
+  const value = Math.round(min + pct * (max - min));
+  slider.value = value;
+
+  if (slider.classList.contains('no-thumb')) {
+    slider.classList.remove('no-thumb');
+    if (!slider.name && slider.dataset.name) slider.name = slider.dataset.name;
+  }
+}
+
+// 初期化：各スライダーにイベントを付与
+document.addEventListener('DOMContentLoaded', () => {
+  const sliders = document.querySelectorAll('input[type="range"].slider');
+
+  sliders.forEach(slider => {
+    // 初回タップ／クリックで位置決定＆表示
+    slider.addEventListener('pointerdown', e => {
+      // スクロール抑制（モバイルでの誤スクロール防止）
+      e.preventDefault();
+      activateThumbFromEvent(e, slider);
+    }, { passive: false });
+
+    // Safari 等のための保険
+    slider.addEventListener('touchstart', e => {
+      activateThumbFromEvent(e, slider);
+    }, { passive: true });
+
+    slider.addEventListener('mousedown', e => {
+      activateThumbFromEvent(e, slider);
+    });
+
+    // キーボード操作やドラッグ開始時にも thumb を出す
+    slider.addEventListener('input', () => {
+      if (slider.classList.contains('no-thumb')) {
+        slider.classList.remove('no-thumb');
+        if (!slider.name && slider.dataset.name) slider.name = slider.dataset.name;
+      }
+    });
+  });
+
+  // 送信前バリデーション（未選択＝name なし）
+  const form = document.getElementById('tlx-form');
+  form.addEventListener('submit', e => {
+    const miss = Array.from(form.querySelectorAll('input[type="range"][data-name]'))
+      .filter(sl => !sl.name);
+    if (miss.length > 0) {
+      e.preventDefault();
+      alert('未選択の項目があります．すべて選択してください．');
+      miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      miss[0].focus({ preventScroll: true });
+    }
+  });
+});
+</script>
+{% endblock %}

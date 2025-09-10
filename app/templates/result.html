@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>回答完了</h2>
+  <p>現在のタスク: {{ task_idx }} / {{ task_total }}</p>
+  {% if not finished %}
+  <form method="post" action="/{{ sid }}/next_task">
+    <button type="submit">次のタスクへ</button>
+  </form>
+  {% else %}
+  <form method="post" action="/{{ sid }}/next_task">
+    <button type="submit">完了（最初に戻る）</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

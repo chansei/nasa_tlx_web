@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>一対比較</h2>
+  <div class="progress">
+    <div class="bar" style="width: {{progress}}%;"></div>
+  </div>
+  <p>次の2つの項目のうち，作業負荷に関わりが深いと感じる要素を選択してください．</p>
+  <form method="post" action="/{{ sid }}/compare" class="pair-grid">
+    <label class="pair">
+      <input type="radio" name="choice" value="1" required>
+      <span class="pair-title">{{ pair[0] }}</span>
+      <span class="pair-desc">{{ descriptions[pair[0]] }}</span>
+    </label>
+    <label class="pair">
+      <input type="radio" name="choice" value="2">
+      <span class="pair-title">{{ pair[1] }}</span>
+      <span class="pair-desc">{{ descriptions[pair[1]] }}</span>
+    </label>
+    <button type="submit">次へ</button>
+  </form>
+</section>
+{% endblock %}

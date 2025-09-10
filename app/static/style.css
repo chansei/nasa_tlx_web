@@ -1,0 +1,381 @@
+* {
+  box-sizing: border-box;
+  font-family: "Meiryo", system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f9fafb;
+  /* 明るい背景 */
+  color: #1f2937;
+  /* 濃いグレーの文字 */
+}
+
+header,
+footer {
+  padding: 12px 16px;
+  background: #f3f4f6;
+  /* 明るいグレー */
+  border-bottom: 1px solid #d1d5db;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+main {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+}
+
+button,
+.btn {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #2563eb;
+  /* ブルー基調 */
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.note {
+  color: #6b7280;
+  /* グレー */
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 16px;
+}
+
+.bar {
+  height: 100%;
+  background: #22c55e;
+  /* 緑の進捗バー */
+}
+
+.pair-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.pair-title {
+  font-weight: 700;
+}
+
+.pair-desc {
+  grid-column: 1 / -1;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+.slider-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.slider-grid label {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 160px 1fr 60px;
+  align-items: center;
+}
+
+.slider-grid .desc {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+.weights {
+  columns: 2;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+}
+
+
+/* --- Responsive adjustments --- */
+@media (max-width: 960px) {
+  main {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  header,
+  footer {
+    padding: 10px 12px;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .slider-grid {
+    gap: 16px;
+  }
+
+  .slider-grid label {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .slider-grid .label {
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .slider-grid output {
+    justify-self: end;
+  }
+
+  button,
+  .btn {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .weights {
+    columns: 1;
+  }
+}
+
+label.pair {
+  cursor: pointer;
+}
+
+label.pair input[type="radio"] {
+  transform: scale(1.2);
+}
+
+hr {
+  width: 100%;
+}
+
+/* --- Footer stick to bottom naturally --- */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  margin-top: auto;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  /* 垂直方向を中央に */
+  gap: 8px;
+  /* 要素間の余白 */
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  /* 残り幅いっぱいに広がる */
+}
+
+.slider-row .min,
+.slider-row .max {
+  width: 3em;
+  /* 数字分の固定幅 */
+  text-align: center;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* thumb の共通スタイル */
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  transition: opacity .2s;
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  transition: opacity .2s;
+}
+
+.slider::-ms-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  transition: opacity .2s;
+}
+
+/* 初期状態は thumb を透明化（バーは見える） */
+.slider.no-thumb::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.slider.no-thumb::-moz-range-thumb {
+  opacity: 0;
+}
+
+.slider.no-thumb::-ms-thumb {
+  opacity: 0;
+}
+
+/* Firefox のトラック整形（必要に応じて） */
+.slider::-moz-range-track {
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+}
+
+/* IE/Edge レガシー（必要なら） */
+.slider::-ms-track {
+  height: 6px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.slider::-ms-fill-lower,
+.slider::-ms-fill-upper {
+  background: #ddd;
+  border-radius: 3px;
+}
+
+.slider {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 初期は thumb を不可視（バーは見せる） */
+.slider.no-thumb::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.slider.no-thumb::-moz-range-thumb {
+  opacity: 0;
+}
+
+.slider.no-thumb::-ms-thumb {
+  opacity: 0;
+}
+
+/*（任意）iOS Safari での thumb 操作性向上 */
+input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+}

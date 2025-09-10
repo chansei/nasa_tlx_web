@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>開始</h2>
+  <form method="post" action="/start" class="form-grid" id="start-form">
+    <label>被験者名<input type="text" name="participant" required></label>
+    <label>タスク数<input type="number" name="task_total" min="1" value="1" required></label>
+    <button type="submit">はじめる</button>
+  </form>
+</section>
+
+<script>
+document.getElementById('start-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const formData = new FormData(form);
+  const name = formData.get('participant');
+
+  if (!name.trim()) {
+    alert("被験者名を入力してください");
+    return;
+  }
+
+  try {
+    const res = await fetch(`/check?name=${encodeURIComponent(name)}`);
+    const data = await res.json();
+
+    if (data.exists) {
+      const ok = confirm("当日中，同名の被験者データが既に存在します．異なる被験者の場合は名称を区別してください(フルネームなど)．このまま続行しますか？");
+      if (!ok) return;
+    }
+
+    form.submit(); // OKなら送信
+  } catch (err) {
+    console.error(err);
+    alert("処理中にエラーが発生しました");
+  }
+});
+</script>
+{% endblock %}
